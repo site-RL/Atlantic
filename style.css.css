@@ -1,0 +1,87 @@
+:root {
+  --blue: #1a6ecc;
+  --blue-bright: #4db8ff;
+  --blue-mid: #2d8cf0;
+  --blue-dark: #0a2a5e;
+  --blue-deeper: #051430;
+  --blue-glow: rgba(77,184,255,0.45);
+  --blue-glow-soft: rgba(45,140,240,0.25);
+  --black: #040810;
+  --dark: #060d1a;
+  --dark2: #0a1526;
+  --dark3: #0f1e35;
+  --navy: #0d1b2e;
+  --white: #ffffff;
+  --grey: #7a9bbf;
+  --light-grey: #b0d0f0;
+  --wave-cyan: #5bc8f5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Exo 2', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; cursor: none; }
+
+#cursor { width: 12px; height: 12px; background: var(--blue-bright); border-radius: 50%; position: fixed; pointer-events: none; z-index: 99999; transition: transform 0.1s; }
+#cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--blue-bright); border-radius: 50%; position: fixed; pointer-events: none; z-index: 99998; transition: transform 0.15s, opacity 0.3s; opacity: 0.5; }
+
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: 0.25; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(4,8,16,0.96); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(77,184,255,0.18);
+  padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 70px;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 3px;
+  color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 14px;
+}
+.logo-shield {
+  width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+  border: 2px solid rgba(77,184,255,0.5); box-shadow: 0 0 16px var(--blue-glow);
+}
+.logo span { color: var(--blue-bright); }
+.nav-links { display: flex; gap: 38px; list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--light-grey); font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--blue-bright); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--blue-bright); }
+.nav-links a.active::after { width: 100%; }
+.nav-admin-btn {
+  background: transparent; border: 1px solid rgba(77,184,255,0.3); color: var(--grey);
+  padding: 6px 16px; font-family: 'Rajdhani', sans-serif; font-size: 0.75rem;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; border-radius: 2px;
+}
+.nav-admin-btn:hover { border-color: var(--blue-bright); color: var(--blue-bright); }
+
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden; padding-top: 70px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 35%, rgba(13,27,46,0.95) 0%, var(--dark) 100%);
+}
+
+/* Wave animation background */
+.hero-waves { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.wave-layer {
+  position: absolute; bottom: 0; left: -10%; width: 120%;
+  background: linear-gradient(180deg, transparent 60%, rgba(77,184,255,0.04) 100%);
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+  animation: waveRise 8s ease-in-out infinite;
+}
+.wave-layer:nth-child(2) { bottom: -20px; animation-delay: 2s; opacity: 0.6; background: linear-gradient(180deg, transparent
